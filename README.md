@@ -85,6 +85,7 @@ Los botones admiten dos o tres opciones y permiten una sola selección. Si el li
 1. Instala Chromium con `npx playwright install chromium`.
 2. Ejecuta `npm test`. La prueba genera ambos formatos en memoria. GitHub Actions también la ejecuta en solicitudes de incorporación y cambios en main.
 3. Antes de publicar, abre localmente un libro real de cada banco y compara los nombres de hojas y los valores visibles con Excel. Confirma que al cambiar de archivo desaparezcan los datos anteriores.
-4. En GitHub, selecciona GitHub Actions en Settings → Pages. En Actions → VizAdor, ejecuta Run workflow sobre main. Tras pasar las pruebas, se publican solo los archivos enumerados en .github/workflows/pages.yml.
+4. Al enviar una etiqueta de versión como `v0.0.3`, GitHub Actions publica el sitio en [GitHub Pages](https://grvaldes.github.io/VizAdor/) si pasan las pruebas. Los cambios en `main` y las solicitudes de incorporación solo ejecutan las pruebas.
+5. Para publicar manualmente desde `main`, usa Actions → VizAdor → Run workflow. En ambos casos se publican únicamente los archivos enumerados en `.github/workflows/pages.yml`.
 
 La aplicación incluye SheetJS CE 0.20.3 en public/vendor/ con su licencia. No requiere servidor ni acceso a internet para leer libros.

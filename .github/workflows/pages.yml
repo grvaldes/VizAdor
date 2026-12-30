@@ -2,6 +2,7 @@ name: VizAdor
 on:
   push:
     branches: [main]
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
   pull_request:
   workflow_dispatch:
 
@@ -11,6 +12,8 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.site.outcome == 'success' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,19 +25,24 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium
           npm test
-      - if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+      - name: Preparar sitio
+        id: site
+        if: |
+          (github.event_name == 'push' && github.ref_type == 'tag') ||
+          (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
         run: |
           mkdir -p site/vendor site/generated
           cp public/generated/{app.js,bootstrap.css} site/generated/
           cp public/{index.html,style.css} site/
           cp public/vendor/{LICENSE,xlsx.full.min.js} site/vendor/
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        if: steps.site.outcome == 'success'
         with:
           path: site
   deploy:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: needs.test.outputs.publish == 'true'
     needs: test
+    concurrency: github-pages
     runs-on: ubuntu-latest
     permissions:
       pages: write
