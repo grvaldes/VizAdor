@@ -3,3 +3,4 @@ templates/
 .DS_Store
 node_modules/
 /public/generated/
+AGENTS.md
