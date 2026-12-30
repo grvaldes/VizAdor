@@ -26,7 +26,7 @@ jobs:
         run: |
           mkdir -p site/vendor site/generated
           cp public/generated/{app.js,bootstrap.css} site/generated/
-          cp public/{index.html,bancos.js,style.css} site/
+          cp public/{index.html,style.css} site/
           cp public/vendor/{LICENSE,xlsx.full.min.js} site/vendor/
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'

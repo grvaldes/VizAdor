@@ -1,9 +1,10 @@
 <script setup>
+import FormView from "./forms/FormView.vue"
 import { ref } from "vue"
 import { useViewer } from "./useViewer"
 
 const props = defineProps({ banks: { type: Array, required: true } })
-const { bank, sheet, sheets, filename, status, preview, load, clearFile } = useViewer(props.banks)
+const { bank, form, sheet, sheets, filename, status, preview, load, clearFile } = useViewer(props.banks)
 const input = ref(null)
 const dragging = ref(false)
 
@@ -53,7 +54,9 @@ function drop(event) {
             <input ref="input" id="file" type="file" accept=".xls,.xlsx" hidden @change="choose">
           </div>
           <p id="status" role="status">{{ status }}</p>
-          <footer>El archivo se procesa en tu navegador y permanece en tu equipo.</footer>
+          <footer>El archivo se procesa en tu navegador y permanece en tu equipo.
+            <template v-if="bank.id === 'consorcio'"> Para consultar la UF se envía solo la fecha de visita a mindicador.cl.</template>
+          </footer>
         </section>
       </div>
     </div>
@@ -67,26 +70,29 @@ function drop(event) {
       <h1 id="name" class="fs-6 fw-normal text-truncate" :title="filename">{{ filename }}</h1>
       <button class="btn btn-outline-secondary btn-sm" @click="clearFile">Quitar archivo</button>
     </div>
-    <div class="d-flex flex-wrap align-items-center gap-2 p-3">
-      <label for="sheet">Hoja</label>
-      <select id="sheet" class="form-select form-select-sm w-auto" v-model="sheet">
-        <option v-for="name in sheets" :key="name" :value="name">{{ name }}</option>
-      </select>
-      <p class="m-0 ms-md-auto">Solo lectura · Primeras 20 filas y 10 columnas del rango utilizado</p>
-    </div>
-    <div v-if="preview" class="table-responsive">
-      <table class="table table-bordered table-sm">
-        <thead class="table-light">
-          <tr><th></th><th v-for="column in preview.columns" :key="column" scope="col">{{ column }}</th></tr>
-        </thead>
-        <tbody>
-          <tr v-for="row in preview.rows" :key="row.number">
-            <th scope="row">{{ row.number }}</th>
-            <td v-for="(cell, i) in row.cells" :key="i">{{ cell }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p v-else>Hoja vacía</p>
+    <FormView v-if="form" :form="form" />
+    <template v-else>
+      <div class="d-flex flex-wrap align-items-center gap-2 p-3">
+        <label for="sheet">Hoja</label>
+        <select id="sheet" class="form-select form-select-sm w-auto" v-model="sheet">
+          <option v-for="name in sheets" :key="name" :value="name">{{ name }}</option>
+        </select>
+        <p class="m-0 ms-md-auto">Solo lectura · Primeras 20 filas y 10 columnas del rango utilizado</p>
+      </div>
+      <div v-if="preview" class="table-responsive">
+        <table class="table table-bordered table-sm">
+          <thead class="table-light">
+            <tr><th></th><th v-for="column in preview.columns" :key="column" scope="col">{{ column }}</th></tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in preview.rows" :key="row.number">
+              <th scope="row">{{ row.number }}</th>
+              <td v-for="(cell, i) in row.cells" :key="i">{{ cell }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p v-else>Hoja vacía</p>
+    </template>
   </section>
 </template>

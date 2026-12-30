@@ -1,10 +1,10 @@
-export function readWorkbook(name, bytes) {
+export function readWorkbook(name, bytes, bookFiles = false) {
   // SheetJS también interpreta archivos de texto como hojas de cálculo.
   const signature = bytes[0] * 256 + bytes[1]
   if (!/\.xlsx?$/i.test(name) || ![0x504b,0xd0cf,0x0908,0x0904,0x0902,0x0900].includes(signature)) {
     throw Error("Formato inválido")
   }
-  const book = XLSX.read(bytes, { cellHTML: false })
+  const book = XLSX.read(bytes, { cellHTML: false, cellNF: true, bookFiles })
   if (!book.SheetNames.length) throw Error("Libro sin hojas")
   return book
 }
