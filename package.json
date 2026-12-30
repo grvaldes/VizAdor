@@ -1,0 +1,12 @@
+{
+  "name": "vizador",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "test": "npm run build && node tests/viewer.cjs"
+  },
+  "dependencies": {"vue":"^3.5.0","bootstrap":"^5.3.3"},
+  "devDependencies": {"vite":"^7.0.0","@vitejs/plugin-vue":"^6.0.0","playwright":"1.66.1"}
+}

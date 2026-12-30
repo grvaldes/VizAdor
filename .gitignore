@@ -1,0 +1,5 @@
+templates/
+*.[xX][lL][sS]*
+.DS_Store
+node_modules/
+/public/generated/
